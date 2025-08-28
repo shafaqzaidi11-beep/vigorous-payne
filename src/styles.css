@@ -1,0 +1,248 @@
+/* ---------- General Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #f4f6f8;
+  color: #333;
+  transition: background 0.3s, color 0.3s;
+}
+
+.App {
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
+  transition: all 0.3s ease-in-out;
+}
+
+/* ---------- Top Bar ---------- */
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.topbar button {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #007bff;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.topbar button:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: white;
+  padding: 16px;
+  margin: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Categories ---------- */
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.categories .card {
+  text-align: center;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  background: #f9fafc;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.categories .card:hover {
+  background: #eef5ff;
+  transform: scale(1.05);
+}
+
+.categories .card.active {
+  border: 2px solid #007bff;
+  background: #e8f0ff;
+  color: #007bff;
+  transform: scale(1.08);
+}
+
+/* ---------- Input Fields ---------- */
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border: 1px solid #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+}
+
+.search-box {
+  margin-bottom: 15px;
+}
+
+/* ---------- Buttons ---------- */
+button {
+  width: 100%;
+  padding: 10px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+}
+
+/* Special buttons (favorites) */
+.card button {
+  width: auto;
+  margin-top: 10px;
+  background: #ffc107;
+  color: #333;
+  font-size: 14px;
+  padding: 6px 12px;
+}
+
+.card button:hover {
+  background: #e0a800;
+}
+
+/* ---------- Links ---------- */
+.link {
+  color: #007bff;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Dark Mode ---------- */
+.dark {
+  background: #1e1e1e;
+  color: #f1f1f1;
+}
+
+.dark .card {
+  background: #2a2a2a;
+  color: #f1f1f1;
+}
+
+.dark input {
+  background: #333;
+  color: #f1f1f1;
+  border: 1px solid #555;
+}
+
+.dark input:focus {
+  border: 1px solid #28a745;
+  box-shadow: 0 0 6px rgba(40, 167, 69, 0.4);
+}
+
+.dark button {
+  background: #28a745;
+}
+
+.dark button:hover {
+  background: #1c7d31;
+}
+
+.dark .categories .card {
+  background: #333;
+}
+
+.dark .categories .card:hover {
+  background: #3b3b3b;
+}
+
+.dark .categories .card.active {
+  border: 2px solid #28a745;
+  background: #224422;
+  color: #28a745;
+}
+
+/* ---------- Responsive Design ---------- */
+@media (max-width: 768px) {
+  .App {
+    padding: 15px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+
+  .card {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  input {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  button {
+    font-size: 14px;
+    padding: 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .categories {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .card {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  button {
+    font-size: 13px;
+    padding: 8px;
+  }
+}
